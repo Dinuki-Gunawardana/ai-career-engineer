@@ -10,6 +10,8 @@ from app.llm.exceptions import (
     LLMRateLimitError,
     LLMRequestError,
     LLMResponseValidationError,
+    LLMServiceUnavailableError,
+    LLMTimeoutError,
 )
 from app.llm.gemini_client import GeminiClient
 
@@ -24,5 +26,7 @@ __all__ = [
     "LLMRateLimitError",
     "LLMRequestError",
     "LLMResponseValidationError",
+    "LLMServiceUnavailableError",
+    "LLMTimeoutError",
     "load_gemini_config",
 ]

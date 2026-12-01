@@ -3,7 +3,7 @@
 from typing import Any, TypeVar
 
 from google import genai
-from google.genai import errors
+from google.genai import errors, types
 from pydantic import BaseModel, ValidationError
 
 from app.llm.config import GeminiConfig
@@ -14,6 +14,8 @@ from app.llm.exceptions import (
     LLMRateLimitError,
     LLMRequestError,
     LLMResponseValidationError,
+    LLMServiceUnavailableError,
+    LLMTimeoutError,
 )
 
 TModel = TypeVar("TModel", bound=BaseModel)
@@ -30,10 +32,19 @@ def _map_status_error(code: int | None, message: str) -> LLMError:
         return LLMModelNotFoundError(f"Gemini model not found (HTTP 404): {message}")
     if code == 429:
         return LLMRateLimitError("Gemini rate limit or quota exceeded (HTTP 429).")
+    if code == 503:
+        return LLMServiceUnavailableError(
+            "Gemini service is temporarily unavailable (HTTP 503). Please try again shortly."
+        )
+    if code == 504:
+        return LLMTimeoutError("Gemini request timed out (HTTP 504). Please try again.")
     return LLMRequestError(f"Gemini API error (HTTP {code}): {message}")
 
 
 def _map_exception(exc: Exception) -> LLMError:
+    if isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.lower():
+        return LLMTimeoutError("Gemini request timed out. Please try again.")
+
     if isinstance(exc, errors.APIError):
         code = getattr(exc, "code", None)
         message = getattr(exc, "message", None) or "Gemini API request failed."
@@ -56,7 +67,14 @@ class GeminiClient:
         sdk_client: Any | None = None,
     ) -> None:
         self._config = config
-        self._client = sdk_client if sdk_client is not None else genai.Client(api_key=config.api_key)
+        if sdk_client is not None:
+            self._client = sdk_client
+        else:
+            http_options = types.HttpOptions(
+                timeout=max(1, int(config.timeout_seconds * 1000)),
+                retry_options=types.HttpRetryOptions(attempts=config.max_attempts),
+            )
+            self._client = genai.Client(api_key=config.api_key, http_options=http_options)
 
     @property
     def model(self) -> str:

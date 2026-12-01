@@ -1,5 +1,6 @@
 """Candidate CV upload, text extraction, and retrieval endpoints."""
 
+import logging
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Annotated
@@ -20,6 +21,7 @@ from app.parsers import SUPPORTED_EXTENSIONS, UnsupportedFileTypeError
 from app.schemas import CandidateProfile
 
 router = APIRouter(prefix="/api/candidates", tags=["Candidates"])
+logger = logging.getLogger(__name__)
 
 
 def _to_candidate_response(record: object) -> CandidateResponse:
@@ -57,6 +59,8 @@ async def upload_candidate_cv(
             detail="Uploaded file exceeds the 5 MB size limit.",
         )
 
+    logger.info("Received CV file upload (filename=%s, bytes=%d)", safe_name, len(content))
+
     temp_path: Path | None = None
     try:
         with NamedTemporaryFile(delete=False, suffix=ext) as tmp:
@@ -84,6 +88,7 @@ def create_candidate_from_text(
     llm_client: Annotated[LLMClient, Depends(get_llm_client)],
 ) -> CandidateResponse:
     """Extract a CandidateProfile from pasted CV text and save it."""
+    logger.info("Received CV text submission (chars=%d)", len(body.cv_text))
     profile = extract_candidate_profile(body.cv_text, llm_client)
     safe_source = Path(body.source_filename).name if body.source_filename else None
     record = save_candidate(db, profile, source_filename=safe_source)

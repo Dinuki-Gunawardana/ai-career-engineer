@@ -11,6 +11,8 @@ from app.llm import (
     LLMConfigurationError,
     LLMError,
     LLMRateLimitError,
+    LLMServiceUnavailableError,
+    LLMTimeoutError,
 )
 from app.parsers import DocumentParseError
 from app.recommendations import RecommendationError
@@ -22,8 +24,10 @@ def _error_response(status_code: int, detail: str) -> JSONResponse:
 
 def _status_for_llm_cause(exc: Exception) -> int:
     cause = exc.__cause__
-    if isinstance(cause, LLMConfigurationError):
+    if isinstance(cause, (LLMConfigurationError, LLMServiceUnavailableError)):
         return status.HTTP_503_SERVICE_UNAVAILABLE
+    if isinstance(cause, LLMTimeoutError):
+        return status.HTTP_504_GATEWAY_TIMEOUT
     if isinstance(cause, LLMRateLimitError):
         return status.HTTP_429_TOO_MANY_REQUESTS
     if isinstance(cause, LLMError):
@@ -74,6 +78,18 @@ def register_exception_handlers(app: FastAPI) -> None:
             status.HTTP_429_TOO_MANY_REQUESTS,
             "Upstream LLM rate limit exceeded. Please retry later.",
         )
+
+    @app.exception_handler(LLMServiceUnavailableError)
+    async def handle_llm_unavailable(
+        _request: Request, exc: LLMServiceUnavailableError
+    ) -> JSONResponse:
+        return _error_response(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc))
+
+    @app.exception_handler(LLMTimeoutError)
+    async def handle_llm_timeout(
+        _request: Request, exc: LLMTimeoutError
+    ) -> JSONResponse:
+        return _error_response(status.HTTP_504_GATEWAY_TIMEOUT, str(exc))
 
     @app.exception_handler(DocumentParseError)
     async def handle_parse_error(_request: Request, exc: DocumentParseError) -> JSONResponse:
