@@ -111,8 +111,8 @@ User Input
 - Add an interview agent using `match_candidate_skills`, `extract_skill_evidence`, and `retrieve_career_knowledge` tools.
 
 ### Phase 7 — API, Frontend & Database
-- **Status**: `NEXT`
-- Expose the system through FastAPI, persistent PostgreSQL storage, and a frontend UI.
+- **Status**: `IN PROGRESS` (Step 1: Database Foundation with PostgreSQL/Supabase, SQLAlchemy 2.x, and Alembic complete; FastAPI and React + Vite next)
+- Expose the system through FastAPI, persistent PostgreSQL (Supabase) storage with Alembic migrations, and a React + Vite frontend UI.
 
 ### Phase 8 — Testing, Docker, CI/CD & Deployment
 - **Status**: `PLANNED`
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), Phase 3 (Skill Normalization & Matching), Phase 4 (Evidence Extraction & Recommendations), Phase 5 (Embeddings & RAG — mocked tests complete), and Phase 6 (Tool-Using Interview Agent — mocked tests complete).
-- **Next Task**: Phase 7 (API, Frontend & Database).
+- **Completed**: Phase 0–6 core modules, plus Phase 7 Step 1 (Database Foundation: SQLAlchemy 2.x models, `psycopg[binary]` PostgreSQL/Supabase configuration, and Alembic initial migration).
+- **Next Task**: Phase 7 Step 2 (FastAPI Backend API) & Step 3 (React + Vite Frontend).
 
 ---
 
