@@ -91,15 +91,15 @@ User Input
 - Unit tests
 
 ### Phase 2 — Document Parsing & Structured Extraction
-- **Status**: `IN PROGRESS` (Document parsing and Gemini client complete; structured CV and job extraction implemented with mocked tests, live API extraction pending service availability)
+- **Status**: `COMPLETE` (mocked extraction tests passing; live Gemini extraction pending service availability)
 - Parse CV and job description inputs (PDF, DOCX, TXT) and extract structured `CandidateProfile` and `JobRequirements` profiles.
 
 ### Phase 3 — Skill Normalization & Matching
-- **Status**: `NEXT`
-- Normalize skill representations and perform deterministic matching and scoring between `CandidateProfile` and `JobRequirements`.
+- **Status**: `COMPLETE`
+- Normalize skill representations (casing, whitespace, aliases/synonyms) and perform deterministic matching and explainable weighted scoring between `CandidateProfile` and `JobRequirements`.
 
 ### Phase 4 — Evidence Extraction & Recommendations
-- **Status**: `PLANNED`
+- **Status**: `NEXT`
 - Extract supporting evidence for matched skills, surface skill gaps, and produce evidence-based recommendations (completing the MVP).
 
 ### Phase 5 — Embeddings & RAG
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 document parsing, and Gemini API client integration.
-- **In Progress / Next**: Phase 2 structured extraction verification (mocked tests complete; live Gemini extraction pending HTTP 503 recovery), followed by Phase 3 (Skill Normalization & Matching).
+- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), and Phase 3 (Skill Normalization & Matching).
+- **Next Task**: Phase 4 (Evidence Extraction & Recommendations).
 
 ---
 
