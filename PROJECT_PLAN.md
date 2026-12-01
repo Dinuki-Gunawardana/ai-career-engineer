@@ -103,11 +103,11 @@ User Input
 - Extract explicit and inferred supporting evidence for matched skills, surface skill gaps, and produce evidence-based recommendations.
 
 ### Phase 5 — Embeddings & RAG
-- **Status**: `NEXT`
-- Add vector embeddings and retrieval-augmented generation capabilities (`pgvector`).
+- **Status**: `COMPLETE` (modular embeddings, local vector store, knowledge ingestion, retriever, and RAG pipeline with mocked tests)
+- Add vector embeddings (`GeminiEmbeddingProvider` via `EmbeddingProvider` interface), local `InMemoryVectorStore` with JSON persistence, knowledge ingestion, and grounded RAG answer generation.
 
 ### Phase 6 — Tool-Using Interview Agent
-- **Status**: `PLANNED`
+- **Status**: `NEXT`
 - Add an agentic interview preparation layer using structured tools.
 
 ### Phase 7 — API, Frontend & Database
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), Phase 3 (Skill Normalization & Matching), and Phase 4 (Evidence Extraction & Recommendations — MVP core complete).
-- **Next Task**: Phase 5 (Embeddings & RAG) or end-to-end live verification once Gemini API service availability recovers.
+- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), Phase 3 (Skill Normalization & Matching), Phase 4 (Evidence Extraction & Recommendations), and Phase 5 (Embeddings & RAG — mocked tests complete).
+- **Next Task**: Phase 6 (Tool-Using Interview Agent).
 
 ---
 
