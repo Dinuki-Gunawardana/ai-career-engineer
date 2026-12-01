@@ -111,11 +111,11 @@ User Input
 - Add an interview agent using `match_candidate_skills`, `extract_skill_evidence`, and `retrieve_career_knowledge` tools.
 
 ### Phase 7 — API, Frontend & Database
-- **Status**: `IN PROGRESS` (Step 1 Database Foundation & Step 2 FastAPI Backend complete; Step 3 React + Vite Frontend next)
+- **Status**: `COMPLETE` (PostgreSQL/Supabase + SQLAlchemy 2.x + Alembic, FastAPI backend, and React + Vite TypeScript frontend)
 - Expose the system through FastAPI, persistent PostgreSQL (Supabase) storage with Alembic migrations, and a React + Vite frontend UI.
 
 ### Phase 8 — Testing, Docker, CI/CD & Deployment
-- **Status**: `PLANNED`
+- **Status**: `NEXT`
 - Harden end-to-end testing, containerize with Docker, and finalize CI/CD deployment workflows.
 
 ---
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0–6 core modules, Phase 7 Step 1 (Database Foundation), and Phase 7 Step 2 (FastAPI Backend API).
-- **Next Task**: Phase 7 Step 3 (React + Vite Frontend).
+- **Completed**: Phase 0–6 core modules and Phase 7 (Database Foundation, FastAPI Backend, and React + Vite Frontend).
+- **Next Task**: Phase 8 (Testing, Docker, CI/CD & Deployment).
 
 ---
 
