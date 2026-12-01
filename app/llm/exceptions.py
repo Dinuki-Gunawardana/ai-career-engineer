@@ -25,5 +25,13 @@ class LLMRequestError(LLMError):
     """Raised when an LLM request fails due to API or network errors."""
 
 
+class LLMServiceUnavailableError(LLMError):
+    """Raised when the LLM provider is temporarily unavailable (HTTP 503)."""
+
+
+class LLMTimeoutError(LLMError):
+    """Raised when an LLM request times out."""
+
+
 class LLMResponseValidationError(LLMError):
     """Raised when an LLM response is empty, malformed JSON, or fails schema validation."""

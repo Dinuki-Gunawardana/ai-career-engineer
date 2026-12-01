@@ -9,6 +9,7 @@ import type {
 } from "../types/api";
 
 const RAW_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+const DEFAULT_REQUEST_TIMEOUT_MS = 45_000;
 
 function buildUrl(path: string): string {
   if (import.meta.env.DEV) {
@@ -28,8 +29,35 @@ export class ApiError extends Error {
   }
 }
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(buildUrl(path), init);
+async function requestJson<T>(
+  path: string,
+  init?: RequestInit,
+  timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
+): Promise<T> {
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path), {
+      ...init,
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new ApiError(
+        408,
+        "Request timed out while waiting for the server. Please try again.",
+      );
+    }
+    throw new ApiError(
+      0,
+      "Could not connect to the backend server. Please verify FastAPI is running.",
+    );
+  } finally {
+    globalThis.clearTimeout(timeoutId);
+  }
+
   const text = await response.text();
 
   let parsed: unknown = null;

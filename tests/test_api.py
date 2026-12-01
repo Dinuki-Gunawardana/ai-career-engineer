@@ -19,7 +19,11 @@ from app.agent.interview_agent import (
 from app.api.dependencies import get_db, get_llm_client, get_optional_llm_client
 from app.api.main import create_app
 from app.db import create_db_engine, create_session_factory
-from app.llm import LLMConfigurationError
+from app.llm import (
+    LLMConfigurationError,
+    LLMServiceUnavailableError,
+    LLMTimeoutError,
+)
 from app.recommendations.recommender import _LLMRecommendationBatch, _LLMRecommendationItem
 from app.schemas import CandidateProfile, JobRequirements
 
@@ -286,5 +290,30 @@ def test_missing_llm_config_raises_503_via_handler(
         res = client.post("/api/candidates/text", json={"cv_text": "Jane Doe CV"})
         assert res.status_code == 503
         assert "GEMINI_API_KEY" in res.json()["detail"]
+    finally:
+        engine.dispose()
+
+
+def test_candidate_text_maps_gemini_unavailable_and_timeout(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Map upstream Gemini 503 and timeout errors to HTTP 503 and 504."""
+    mock_llm = MagicMock()
+    client, engine = _make_test_client(tmp_path, monkeypatch, mock_llm)
+    try:
+        mock_llm.generate_structured.side_effect = LLMServiceUnavailableError(
+            "Gemini service is temporarily unavailable (HTTP 503)."
+        )
+        res_503 = client.post("/api/candidates/text", json={"cv_text": "Jane Doe CV"})
+        assert res_503.status_code == 503
+        assert "temporarily unavailable" in res_503.json()["detail"]
+
+        mock_llm.generate_structured.side_effect = LLMTimeoutError(
+            "Gemini request timed out."
+        )
+        res_504 = client.post("/api/candidates/text", json={"cv_text": "Jane Doe CV"})
+        assert res_504.status_code == 504
+        assert "timed out" in res_504.json()["detail"]
     finally:
         engine.dispose()

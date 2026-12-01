@@ -19,6 +19,8 @@ class GeminiConfig(BaseModel):
 
     api_key: NonEmptyStr = Field(repr=False)
     model: NonEmptyStr = "gemini-3.8-flash"
+    timeout_seconds: float = Field(default=30.0, gt=0.0, le=300.0)
+    max_attempts: int = Field(default=2, ge=1, le=5)
 
 
 def load_gemini_config(env_file: str | Path | None = None) -> GeminiConfig:

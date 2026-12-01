@@ -15,6 +15,8 @@ from app.llm import (
     LLMModelNotFoundError,
     LLMRateLimitError,
     LLMRequestError,
+    LLMServiceUnavailableError,
+    LLMTimeoutError,
     load_gemini_config,
 )
 
@@ -118,6 +120,8 @@ def test_generate_text_rejects_empty_prompt() -> None:
         (404, LLMModelNotFoundError),
         (429, LLMRateLimitError),
         (500, LLMRequestError),
+        (503, LLMServiceUnavailableError),
+        (504, LLMTimeoutError),
     ],
 )
 def test_generate_text_maps_api_errors(
@@ -136,4 +140,16 @@ def test_generate_text_maps_api_errors(
     client = GeminiClient(cfg, sdk_client=mock_sdk)
 
     with pytest.raises(expected_exc):
+        client.generate_text("Hello")
+
+
+def test_generate_text_maps_timeout_exception() -> None:
+    """Map Python TimeoutError to LLMTimeoutError."""
+    mock_sdk = MagicMock()
+    mock_sdk.interactions.create.side_effect = TimeoutError("timed out")
+
+    cfg = GeminiConfig(api_key="dummy-key", model="gemini-3.8-flash")
+    client = GeminiClient(cfg, sdk_client=mock_sdk)
+
+    with pytest.raises(LLMTimeoutError, match="timed out"):
         client.generate_text("Hello")
