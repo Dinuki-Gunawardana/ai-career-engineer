@@ -1,9 +1,10 @@
 """Isolated Google GenAI SDK client wrapper."""
 
-from typing import Any
+from typing import Any, TypeVar
 
 from google import genai
 from google.genai import errors
+from pydantic import BaseModel, ValidationError
 
 from app.llm.config import GeminiConfig
 from app.llm.exceptions import (
@@ -12,7 +13,10 @@ from app.llm.exceptions import (
     LLMModelNotFoundError,
     LLMRateLimitError,
     LLMRequestError,
+    LLMResponseValidationError,
 )
+
+TModel = TypeVar("TModel", bound=BaseModel)
 
 
 def _normalize_model_name(name: str) -> str:
@@ -93,3 +97,42 @@ class GeminiClient:
             raise _map_exception(exc) from exc
 
         return (getattr(interaction, "output_text", None) or "").strip()
+
+    def generate_structured(
+        self,
+        prompt: str,
+        response_schema: type[TModel],
+        *,
+        system_instruction: str | None = None,
+    ) -> TModel:
+        """Generate a JSON response constrained by response_schema and validate it."""
+        cleaned_prompt = prompt.strip()
+        if not cleaned_prompt:
+            raise ValueError("Prompt must not be empty.")
+
+        request_kwargs: dict[str, Any] = {
+            "model": self._config.model,
+            "input": cleaned_prompt,
+            "response_format": response_schema.model_json_schema(),
+            "store": False,
+        }
+        if system_instruction is not None and system_instruction.strip():
+            request_kwargs["system_instruction"] = system_instruction.strip()
+
+        try:
+            interaction = self._client.interactions.create(**request_kwargs)
+        except Exception as exc:
+            raise _map_exception(exc) from exc
+
+        raw_output = (getattr(interaction, "output_text", None) or "").strip()
+        if not raw_output:
+            raise LLMResponseValidationError(
+                f"Gemini returned an empty response for {response_schema.__name__}."
+            )
+
+        try:
+            return response_schema.model_validate_json(raw_output)
+        except ValidationError as exc:
+            raise LLMResponseValidationError(
+                f"Gemini response failed {response_schema.__name__} validation: {exc}"
+            ) from exc

@@ -23,3 +23,7 @@ class LLMModelNotFoundError(LLMError):
 
 class LLMRequestError(LLMError):
     """Raised when an LLM request fails due to API or network errors."""
+
+
+class LLMResponseValidationError(LLMError):
+    """Raised when an LLM response is empty, malformed JSON, or fails schema validation."""

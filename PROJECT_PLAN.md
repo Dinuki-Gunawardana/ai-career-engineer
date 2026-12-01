@@ -84,18 +84,18 @@ User Input
 - `main` branch protection
 
 ### Phase 1 — Candidate & Job Profile Foundation
-- **Status**: `NEXT`
+- **Status**: `COMPLETE`
 - `CandidateProfile` schema
 - `JobRequirements` schema
 - Schema validation
 - Unit tests
 
 ### Phase 2 — Document Parsing & Structured Extraction
-- **Status**: `PLANNED`
-- Parse CV and job description inputs (e.g., PDF, DOCX, text) and extract structured profiles.
+- **Status**: `IN PROGRESS` (Document parsing and Gemini client complete; structured CV and job extraction implemented with mocked tests, live API extraction pending service availability)
+- Parse CV and job description inputs (PDF, DOCX, TXT) and extract structured `CandidateProfile` and `JobRequirements` profiles.
 
 ### Phase 3 — Skill Normalization & Matching
-- **Status**: `PLANNED`
+- **Status**: `NEXT`
 - Normalize skill representations and perform deterministic matching and scoring between `CandidateProfile` and `JobRequirements`.
 
 ### Phase 4 — Evidence Extraction & Recommendations
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0 (Repository & Engineering Foundation).
-- **Next Task**: Phase 1 (Candidate & Job Profile Foundation — `CandidateProfile` and `JobRequirements` schemas, validation, and unit tests).
+- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 document parsing, and Gemini API client integration.
+- **In Progress / Next**: Phase 2 structured extraction verification (mocked tests complete; live Gemini extraction pending HTTP 503 recovery), followed by Phase 3 (Skill Normalization & Matching).
 
 ---
 

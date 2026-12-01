@@ -9,6 +9,7 @@ from app.llm.exceptions import (
     LLMModelNotFoundError,
     LLMRateLimitError,
     LLMRequestError,
+    LLMResponseValidationError,
 )
 from app.llm.gemini_client import GeminiClient
 
@@ -22,5 +23,6 @@ __all__ = [
     "LLMModelNotFoundError",
     "LLMRateLimitError",
     "LLMRequestError",
+    "LLMResponseValidationError",
     "load_gemini_config",
 ]
