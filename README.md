@@ -4,24 +4,26 @@ An incrementally built AI career engineering assistant for CV analysis, skill ma
 
 ## Project Status
 
-**Phase 7 (In Progress)** — Database foundation (PostgreSQL/Supabase + SQLAlchemy 2.x + Alembic) and FastAPI backend API are complete. React + Vite frontend is next.
+**Phase 7 Complete** — PostgreSQL (Supabase) + SQLAlchemy 2.x + Alembic database layer, FastAPI backend API, and React + Vite TypeScript frontend are implemented. Phase 8 (Testing, Docker, CI/CD & Deployment) is next.
 
-## Local Setup
+## Local Development Workflow
 
-1. Create and activate the virtual environment:
+### 1. Backend Setup (FastAPI + PostgreSQL)
+
+1. Create and activate the Python virtual environment:
 
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
 
-2. Install dependencies:
+2. Install Python dependencies:
 
    ```powershell
    pip install -r requirements.txt
    ```
 
-3. Copy `.env.example` to `.env` and fill in your local `GEMINI_API_KEY`, `GEMINI_MODEL`, and `DATABASE_URL` (PostgreSQL / Supabase):
+3. Copy `.env.example` to `.env` and set your local `GEMINI_API_KEY`, `GEMINI_MODEL`, and `DATABASE_URL` (PostgreSQL / Supabase):
 
    ```powershell
    Copy-Item .env.example .env
@@ -33,31 +35,43 @@ An incrementally built AI career engineering assistant for CV analysis, skill ma
    alembic upgrade head
    ```
 
-5. Run the FastAPI backend locally:
+5. Start the FastAPI backend:
 
    ```powershell
    uvicorn app.api.main:app --reload
    ```
 
-   Interactive Swagger UI is available at `http://127.0.0.1:8000/docs`.
+   Swagger UI is available at `http://127.0.0.1:8000/docs`.
 
-6. Run tests (offline with mocked LLM & isolated DB):
+### 2. Frontend Setup (React + Vite + TypeScript)
+
+1. Navigate to `frontend/`, copy `frontend/.env.example` to `frontend/.env` if needed, and install dependencies:
 
    ```powershell
-   python -m pytest -v
+   cd frontend
+   Copy-Item .env.example .env
+   npm install
    ```
 
-## Key API Endpoints
+2. Start the Vite development server:
 
-- `GET /api/health` — API liveness & DB config check
-- `POST /api/candidates/upload` — Upload `.pdf`, `.docx`, or `.txt` CV (max 5 MB)
-- `POST /api/candidates/text` — Extract `CandidateProfile` from pasted CV text
-- `GET /api/candidates` / `GET /api/candidates/{id}` — List or retrieve candidate profiles
-- `POST /api/jobs` — Create job from pasted description or structured `JobRequirements`
-- `GET /api/jobs` / `GET /api/jobs/{id}` — List or retrieve jobs
-- `POST /api/analyses` — Run skill matching & evidence-based recommendations
-- `GET /api/analyses/{id}` — Retrieve saved analysis
-- `POST /api/interviews` — Start interview session
-- `POST /api/interviews/{id}/next-question` — Generate next tailored question
-- `POST /api/interviews/{id}/answer` — Submit answer & get evaluation
-- `POST /api/interviews/{id}/finish` / `GET /api/interviews/{id}` — Finish or inspect session
+   ```powershell
+   npm run dev
+   ```
+
+3. Open `http://localhost:5173` in your browser.
+
+### 3. Running Tests & Builds
+
+- Backend tests (offline with mocked LLM & isolated DB):
+
+  ```powershell
+  python -m pytest -v
+  ```
+
+- Frontend TypeScript check & production build:
+
+  ```powershell
+  cd frontend
+  npm run build
+  ```

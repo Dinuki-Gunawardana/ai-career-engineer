@@ -2,6 +2,14 @@
 .env
 .env.*
 !.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
 
 # Virtual environments
 .venv/
