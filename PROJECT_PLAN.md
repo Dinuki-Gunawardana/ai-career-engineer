@@ -99,11 +99,11 @@ User Input
 - Normalize skill representations (casing, whitespace, aliases/synonyms) and perform deterministic matching and explainable weighted scoring between `CandidateProfile` and `JobRequirements`.
 
 ### Phase 4 — Evidence Extraction & Recommendations
-- **Status**: `NEXT`
-- Extract supporting evidence for matched skills, surface skill gaps, and produce evidence-based recommendations (completing the MVP).
+- **Status**: `COMPLETE` (MVP core pipeline complete; live Gemini verification pending service availability)
+- Extract explicit and inferred supporting evidence for matched skills, surface skill gaps, and produce evidence-based recommendations.
 
 ### Phase 5 — Embeddings & RAG
-- **Status**: `PLANNED`
+- **Status**: `NEXT`
 - Add vector embeddings and retrieval-augmented generation capabilities (`pgvector`).
 
 ### Phase 6 — Tool-Using Interview Agent
@@ -145,8 +145,8 @@ main → feature branch → implementation → tests → commit → push → PR 
 
 ## 8. Current Status
 
-- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), and Phase 3 (Skill Normalization & Matching).
-- **Next Task**: Phase 4 (Evidence Extraction & Recommendations).
+- **Completed**: Phase 0 (Repository & Engineering Foundation), Phase 1 (Candidate & Job Profile Foundation), Phase 2 (Document Parsing & Structured Extraction — mocked tests complete, live Gemini extraction pending HTTP 503 recovery), Phase 3 (Skill Normalization & Matching), and Phase 4 (Evidence Extraction & Recommendations — MVP core complete).
+- **Next Task**: Phase 5 (Embeddings & RAG) or end-to-end live verification once Gemini API service availability recovers.
 
 ---
 
